@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import Video from '../components/Video.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const team = [
+  { who: 'PM agent', does: 'writes the PRD and the tickets, in Jira and Notion' },
+  { who: 'Engineer agent', does: 'implements against that spec' },
+  { who: 'QA agent', does: 'tests what came back' },
+];
+---
+
+<section id="projects" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Things I have built</h2>
+
+  {
+    projects.map(({ data: { name, note, summary, links, video } }) => (
+      <article class="row">
+        <h3>{name}</h3>
+        <div class="detail">
+          <p class="summary">{summary}</p>
+          {note && <p class="meta">{note}</p>}
+          {links.length > 0 && (
+            <p class="links">
+              {links.map(({ label, url }) => (
+                <a href={url}>{label}</a>
+              ))}
+            </p>
+          )}
+          {video && <Video {...video} />}
+        </div>
+      </article>
+    ))
+  }
+
+  <div class="team">
+    <h3 class="premise">I run AI agents the way I would run a team.</h3>
+    <ul>
+      {
+        team.map(({ who, does }) => (
+          <li class="row">
+            <strong>{who}</strong> <span>{does}</span>
+          </li>
+        ))
+      }
+      <li class="row gate">
+        <strong>I review</strong>
+        <span>at the approval gates, with code guardrails in place</span>
+      </li>
+    </ul>
+  </div>
+
+  <p class="offer">
+    This is how I would run delivery for you. Agents do the volume, humans hold the gates, and every
+    step leaves a record.
+  </p>
+</section>
+
+<style>
+  section {
+    --gutter: 22rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-bottom: var(--space-6);
+    padding: var(--space-5) var(--margin);
+  }
+
+  section :global(a) {
+    text-decoration-color: currentColor;
+  }
+
+  section :global(:focus-visible) {
+    outline-color: currentColor;
+  }
+
+  section ::selection {
+    background: var(--on-accent);
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: var(--text-display);
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    margin-bottom: var(--space-5);
+  }
+
+  h3 {
+    font-size: var(--text-title);
+  }
+
+  article,
+  li {
+    border-top: 1px solid var(--on-accent-rule);
+  }
+
+  article {
+    padding-block: var(--space-3) var(--space-4);
+  }
+
+  .detail {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .summary {
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    max-width: 56ch;
+  }
+
+  .meta {
+    color: var(--on-accent-soft);
+  }
+
+  .team {
+    margin-top: var(--space-5);
+  }
+
+  .premise {
+    margin-bottom: var(--space-3);
+  }
+
+  li {
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    padding-block: var(--space-2);
+    row-gap: 0;
+  }
+
+  /* The gate: the one solid bar everything above has to pass. It bleeds to the page edge. */
+  .gate {
+    background: var(--on-accent);
+    border: 0;
+    color: var(--accent);
+    font-weight: 600;
+    margin-inline: calc(-1 * var(--margin));
+    padding: var(--space-3) var(--margin);
+  }
+
+  .offer {
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: 1.25;
+    margin-top: var(--space-5);
+    max-width: 34em;
+  }
+</style>

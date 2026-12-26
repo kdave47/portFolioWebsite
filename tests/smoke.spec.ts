@@ -28,7 +28,7 @@ test('every local link and asset resolves', async ({ page, request }) => {
       els.flatMap((el) => ['href', 'src', 'poster'].map((a) => el.getAttribute(a))),
     );
   const local = [...new Set(refs)].filter((r): r is string => !!r && /^[/#]/.test(r));
-  expect(local).toContain('#docgen');
+  expect(local).toContain('#projects');
 
   for (const ref of [...local, '/og.png']) {
     if (ref.startsWith('#')) await expect(page.locator(ref), ref).toHaveCount(1);

@@ -1,5 +1,8 @@
-name: Program management skills repo
+order: 2
+name: Program management skills
 summary: >-
   Reusable templates that take a project from initiation through to delivery, so teams stop
   rebuilding the same artefacts on every project.
-# repo: https://github.com/...
+# links:
+#   - label: Skills repo on GitHub
+#     url: https://github.com/...

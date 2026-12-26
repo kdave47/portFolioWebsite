@@ -32,11 +32,12 @@ const roles = defineCollection({
 const projects = defineCollection({
   loader: yaml('projects'),
   schema: z.strictObject({
+    order: z.number().int().positive(),
     name: z.string(),
     summary: z.string(),
-    // Optional links: nothing renders until the asset exists.
-    repo: z.url().optional(),
-    guide: z.string().optional(),
+    note: z.string().optional(),
+    // Links and video are optional: nothing renders until they exist.
+    links: z.array(z.strictObject({ label: z.string(), url: z.union([asset, z.url()]) })).default([]),
     video: z
       .strictObject({
         src: asset,

@@ -26,13 +26,14 @@ A delivery lead for regulated products who builds the automation himself.
 
 - One page. No nav, blog, dark mode, contact form or framework runtime.
 - Under 100KB before video. No third-party requests.
-- The CV link, docgen repo, sample guide and video render only once they are set.
+- The CV link, project links and videos render only once they are set.
 
 ## Brand Commitments
 
 - Left aligned, hairline rules, one accent, metadata in a left gutter, numbered case studies.
 - Two type families: a sans for reading, a mono for data.
-- The docgen video is the only thing that moves.
+- Several projects, shown as equals. docgen is one of them, not the headline.
+- Project videos are the only thing that moves.
 - Plain sentences. No em dashes, icons or emoji.
 
 ## Evidence on Hand

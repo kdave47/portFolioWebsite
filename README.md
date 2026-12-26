@@ -26,10 +26,10 @@ Content, presentation and page assembly are separate, so most changes touch one 
 
 `src/content.config.ts` validates every content file. A missing or misspelled field fails the build.
 
-### Adding the docgen video, sample guide, repo link and CV
+### Adding a project, a video or the CV
 
-1. Put the files in `public/`.
-2. Uncomment the matching lines in `src/content/projects/docgen.yaml`, or set `cv` in `src/data/site.ts`.
+- **Project:** add a YAML file to `src/content/projects/` with `order`, `name` and `summary`. `note`, `links` and `video` are optional; `docgen.yaml` shows the format.
+- **Video, guide or CV:** put the file in `public/`, then reference it from the project file, or set `cv` in `src/data/site.ts`.
 
 Nothing renders for an asset that is not set, so the page never shows an empty box or a dead link.
 After changing the hero line, run `npm run og` to redraw the sharing image.

@@ -1,8 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
 import { site } from '../data/site';
-
-const docgen = await getEntry('projects', 'docgen');
 ---
 
 <header>
@@ -18,12 +15,11 @@ const docgen = await getEntry('projects', 'docgen');
         EQS Group.
       </p>
       <p>
-        I also build the automation I ask for. docgen turns a plain English task into a finished
-        user guide. I built it by running AI agents as a delivery team, with me at the approval
-        gates.
+        I also build the automation I ask for. I run AI agents as a delivery team, and nothing
+        reaches me without passing an approval gate.
       </p>
       <p class="links">
-        <a href="#docgen">{docgen?.data.video ? 'See it running' : 'See how docgen works'}</a>
+        <a href="#projects">See what I have built</a>
         {
           site.cv ? (
             <a href={site.cv} download>
