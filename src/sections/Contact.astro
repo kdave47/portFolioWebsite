@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+---
+
+<footer id="contact" aria-labelledby="contact-heading">
+  <div class="inner">
+    <h2 id="contact-heading">Contact</h2>
+    <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p class="links">
+      <a href={`https://www.${site.linkedin}`}>{site.linkedin}</a>
+      {
+        site.cv && (
+          <a href={site.cv} download>
+            Download CV (PDF)
+          </a>
+        )
+      }
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-inline: var(--margin);
+  }
+
+  .inner {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-3) var(--space-5);
+  }
+
+  h2 {
+    font-size: var(--text-lead);
+  }
+
+  .email {
+    font-size: clamp(1.375rem, 0.4rem + 4.6vw, 4.75rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-block: var(--space-4);
+    max-width: none;
+  }
+
+  .email a {
+    text-underline-offset: 0.16em;
+  }
+</style>

@@ -1,0 +1,10 @@
+order: 3
+title: Delivery automation the team actually ran on
+situation: >-
+  Status, triage and release reporting at Daato were taking time from two engineering squads
+  and from me.
+action: >-
+  Built it myself. LLM powered bug intake, triage updates and release reporting, with plain
+  deterministic rules controlling routing and status so every action stayed auditable.
+result: >-
+  The team ran on it. Reporting stopped being a thing somebody had to assemble by hand.

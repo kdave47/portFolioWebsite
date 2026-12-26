@@ -1,0 +1,44 @@
+---
+interface Props {
+  id: string;
+  heading: string;
+  /** Set when the content supplies its own gutter rows. */
+  stacked?: boolean;
+}
+
+const { id, heading, stacked = false } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-heading`}>
+  <div class:list={['inner', { row: !stacked }]}>
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <div><slot /></div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-inline: var(--margin);
+  }
+
+  .inner {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-3) var(--space-6);
+  }
+
+  h2 {
+    font-size: var(--text-lead);
+  }
+
+  /* Stacked sections open with a large heading; their first row brings its own rule. */
+  .inner:not(.row) {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .inner:not(.row) h2 {
+    font-size: var(--text-heading);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-4);
+  }
+</style>

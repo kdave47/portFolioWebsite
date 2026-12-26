@@ -1,0 +1,35 @@
+---
+import Section from '../components/Section.astro';
+---
+
+<Section id="how-i-work" heading="How I work">
+  <div class="prose">
+    <p>
+      I read a vendor's API docs before planning a build, so the plan survives contact with the
+      integration.
+    </p>
+    <p>I write the SQL when I need to see what the data actually says.</p>
+    <p>
+      I came up through QA and built test frameworks from scratch at two companies. It is why I can
+      tell whether a release is actually ready, not just whether the board says done.
+    </p>
+    <p>
+      I have worked remotely since 2013 across US, EU and India teams, which means written updates by
+      default and decisions that do not wait for a meeting.
+    </p>
+    <p>Based in Ahmedabad. Remote, or on-site around Ahmedabad and GIFT City.</p>
+  </div>
+</Section>
+
+<style>
+  .prose {
+    display: grid;
+    font-size: var(--text-lead);
+    gap: var(--space-3);
+    line-height: 1.45;
+  }
+
+  .prose p {
+    max-width: 58ch;
+  }
+</style>

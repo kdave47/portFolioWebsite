@@ -1,0 +1,33 @@
+:root {
+  /* Colour: paper, ink and one accent. */
+  --paper: #f5f8f9;
+  --ink: #111a22;
+  --ink-soft: #47545f;
+  --rule: #c3ccd2;
+  --accent: #0c3f73;
+  --on-accent: #ffffff;
+  --on-accent-soft: #cfdfee;
+  --on-accent-rule: #537aa1;
+
+  /* Type */
+  --sans: 'Atkinson Next', system-ui, sans-serif;
+  --mono: 'Atkinson Mono', ui-monospace, monospace;
+  --text-meta: 0.9375rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --text-heading: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --text-display: clamp(2.25rem, 1.1rem + 4.6vw, 4.75rem);
+  --measure: 68ch;
+
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(4rem, 9vw, 8rem);
+  /* Grows past 88rem of content so wide screens stay composed. */
+  --margin: max(clamp(1rem, 6vw, 6rem), (100vw - 88rem) / 2);
+  --gutter: 14rem;
+}

@@ -1,0 +1,113 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: 'Atkinson Next';
+  src: url('@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Mono';
+  src: url('@fontsource-variable/atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: light;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.55 var(--sans);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p,
+dd {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+dd,
+ul,
+ol {
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.meta {
+  font-family: var(--mono);
+  font-size: var(--text-meta);
+}
+
+/* Inline links stay easy to hit on touch screens. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.links a {
+  padding-block: 0.4rem;
+}
+
+/* The page grid: a narrow gutter for metadata, one column for content. */
+.row {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 60rem) {
+  .row {
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+}

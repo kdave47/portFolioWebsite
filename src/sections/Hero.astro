@@ -1,0 +1,90 @@
+---
+import { getEntry } from 'astro:content';
+import { site } from '../data/site';
+
+const docgen = await getEntry('projects', 'docgen');
+---
+
+<header>
+  <div class="headline">
+    <h1>{site.name}</h1>
+    <p>{site.statement}</p>
+  </div>
+
+  <div class="row">
+    <div class="intro">
+      <p>
+        Cross-border payments and investing at Winvesta. ESG compliance reporting at Daato, part of
+        EQS Group.
+      </p>
+      <p>
+        I also build the automation I ask for. docgen turns a plain English task into a finished
+        user guide. I built it by running AI agents as a delivery team, with me at the approval
+        gates.
+      </p>
+      <p class="links">
+        <a href="#docgen">{docgen?.data.video ? 'See it running' : 'See how docgen works'}</a>
+        {
+          site.cv ? (
+            <a href={site.cv} download>
+              Download CV
+            </a>
+          ) : (
+            <a href={`mailto:${site.email}`}>Email me</a>
+          )
+        }
+      </p>
+    </div>
+    <div class="meta">
+      <p>Open to {site.openTo}</p>
+      <p>{site.location}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    padding: clamp(2.5rem, 7vw, 6rem) var(--margin) var(--space-5);
+  }
+
+  .headline {
+    font-size: var(--text-display);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  h1 {
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+  }
+
+  .headline p {
+    font-weight: 500;
+    max-width: 22em;
+    text-wrap: balance;
+  }
+
+  .meta,
+  .intro {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .meta {
+    color: var(--ink-soft);
+  }
+
+  /* On phones the links come first, so they stay above the fold. */
+  @media (min-width: 60rem) {
+    .meta {
+      grid-area: 1 / 1;
+    }
+
+    .intro {
+      grid-area: 1 / 2;
+    }
+  }
+</style>

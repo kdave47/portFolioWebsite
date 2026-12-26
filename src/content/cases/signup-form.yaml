@@ -1,0 +1,12 @@
+order: 1
+title: The signup form that was losing people
+situation: >-
+  Winvesta's cross-border signup asked new customers for KYC documents upfront.
+  Conversion was lower than it should have been and nobody knew where people were going.
+action: >-
+  Brought in product analytics and ran the analysis myself rather than asking for a report.
+  The drop-off clustered at the document step. We changed onboarding to collect only the
+  mandatory documents first and deferred the rest.
+result: >-
+  The step that was losing people stopped being the first thing a prospect saw. The decision
+  came from watching real sessions, not from an opinion in a meeting.

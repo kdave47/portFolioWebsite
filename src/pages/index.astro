@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../sections/Hero.astro';
+import Facts from '../sections/Facts.astro';
+import Docgen from '../sections/Docgen.astro';
+import CaseStudies from '../sections/CaseStudies.astro';
+import TrackRecord from '../sections/TrackRecord.astro';
+import HowIWork from '../sections/HowIWork.astro';
+import Contact from '../sections/Contact.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`${site.name}, product and delivery lead`} description={site.statement}>
+  <Hero />
+  <main>
+    <Facts />
+    <Docgen />
+    <CaseStudies />
+    <TrackRecord />
+    <HowIWork />
+  </main>
+  <Contact />
+</Base>

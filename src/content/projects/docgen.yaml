@@ -1,0 +1,14 @@
+name: docgen
+summary: >-
+  A CLI where you describe a task in plain English. AI agents carry it out in a real browser
+  with Playwright, record what they did, and turn it into a step by step user guide with
+  screenshots and video.
+# Add these when they are public. Each one appears on the page as soon as it is set.
+# repo: https://github.com/...
+# guide: /docgen-sample-guide.pdf
+# video:
+#   src: /docgen.mp4
+#   poster: /docgen-poster.webp
+#   width: 1280
+#   height: 800
+#   description: What happens in the clip, for people who cannot see it.

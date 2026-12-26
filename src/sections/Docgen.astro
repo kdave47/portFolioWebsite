@@ -1,0 +1,181 @@
+---
+import { getEntry } from 'astro:content';
+import Video from '../components/Video.astro';
+
+const docgen = await getEntry('projects', 'docgen');
+const skills = await getEntry('projects', 'program-skills');
+if (!docgen || !skills) throw new Error('Missing project content: docgen or program-skills');
+
+const { name, summary, repo, guide, video } = docgen.data;
+
+const team = [
+  { who: 'PM agent', does: 'writes the PRD and the tickets, in Jira and Notion' },
+  { who: 'Engineer agent', does: 'implements against that spec' },
+  { who: 'QA agent', does: 'tests what came back' },
+];
+---
+
+<section id="docgen" aria-labelledby="docgen-heading">
+  <h2 id="docgen-heading">{name}</h2>
+
+  <div class="row">
+    <p class="meta">Four releases in&nbsp;seven weeks</p>
+    <p class="summary">{summary}</p>
+  </div>
+
+  {
+    video && (
+      <div class="media">
+        <Video {...video} />
+      </div>
+    )
+  }
+
+  {
+    (guide || repo) && (
+      <div class="row proof">
+        <p class="links">
+          {guide && <a href={guide}>Read a guide it made</a>}
+          {repo && <a href={repo}>Repo on GitHub</a>}
+        </p>
+      </div>
+    )
+  }
+
+  <div class="team">
+    <p class="premise">I do not run it as a script. I run it the way I would run a team.</p>
+    <ul>
+      {
+        team.map(({ who, does }) => (
+          <li class="row">
+            <strong>{who}</strong> <span>{does}</span>
+          </li>
+        ))
+      }
+      <li class="row gate">
+        <strong>I review</strong>
+        <span>at the approval gates, with code guardrails in place</span>
+      </li>
+    </ul>
+  </div>
+
+  <p class="offer">
+    This is how I would run delivery for you. Agents do the volume, humans hold the gates, and every
+    step leaves a record.
+  </p>
+
+  <div class="row also">
+    <h3>{skills.data.name}</h3>
+    <div>
+      <p>{skills.data.summary}</p>
+      {
+        skills.data.repo && (
+          <p class="links">
+            <a href={skills.data.repo}>Skills repo on GitHub</a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-bottom: var(--space-6);
+    padding: var(--space-5) var(--margin);
+  }
+
+  section :global(a) {
+    text-decoration-color: currentColor;
+  }
+
+  section :global(:focus-visible) {
+    outline-color: currentColor;
+  }
+
+  section ::selection {
+    background: var(--on-accent);
+    color: var(--accent);
+  }
+
+  h2 {
+    font: 500 clamp(4rem, 1rem + 14vw, 13rem) / 0.95 var(--mono);
+    letter-spacing: -0.04em;
+    margin: 0 0 var(--space-4) -0.04em;
+  }
+
+  .meta {
+    color: var(--on-accent-soft);
+    padding-top: 0.35rem;
+  }
+
+  .summary {
+    font-size: var(--text-lead);
+    line-height: 1.45;
+    max-width: 56ch;
+  }
+
+  .media {
+    margin-top: var(--space-5);
+  }
+
+  .proof {
+    margin-top: var(--space-3);
+  }
+
+  .team {
+    margin-top: var(--space-5);
+  }
+
+  .premise {
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--space-3);
+    text-wrap: balance;
+  }
+
+  li {
+    border-top: 1px solid var(--on-accent-rule);
+    font-size: var(--text-lead);
+    line-height: 1.35;
+    padding-block: var(--space-2);
+    row-gap: 0;
+  }
+
+  /* The gate: the one solid bar everything above has to pass. It bleeds to the page edge. */
+  .gate {
+    background: var(--on-accent);
+    border: 0;
+    color: var(--accent);
+    font-weight: 600;
+    margin-inline: calc(-1 * var(--margin));
+    padding: var(--space-3) var(--margin);
+  }
+
+  .offer {
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: 1.25;
+    margin-block: var(--space-5);
+    max-width: 34em;
+  }
+
+  .also {
+    border-top: 1px solid var(--on-accent-rule);
+    padding-top: var(--space-3);
+  }
+
+  .also h3 {
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 60rem) {
+    .proof .links {
+      grid-column: 2;
+    }
+  }
+</style>

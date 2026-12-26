@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Section from '../components/Section.astro';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section id="case-studies" heading="Case studies" stacked>
+  {
+    cases.map(({ data }) => (
+      <article class="row">
+        <p class="number">{String(data.order).padStart(2, '0')}</p>
+        <div>
+          <h3>{data.title}</h3>
+          <dl>
+            <div>
+              <dt>Situation</dt>
+              <dd>{data.situation}</dd>
+            </div>
+            <div>
+              <dt>What I did</dt>
+              <dd>{data.action}</dd>
+            </div>
+            <div class="result">
+              <dt>What changed</dt>
+              <dd>{data.result}</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    ))
+  }
+</Section>
+
+<style>
+  article {
+    border-top: 1px solid var(--rule);
+    padding-block: var(--space-4) var(--space-5);
+  }
+
+  article:last-child {
+    padding-bottom: 0;
+  }
+
+  .number {
+    font: 400 var(--text-title) / 1.15 var(--mono);
+    letter-spacing: -0.04em;
+  }
+
+  h3 {
+    font-size: var(--text-title);
+    margin-bottom: var(--space-3);
+  }
+
+  dl,
+  dl div {
+    display: grid;
+  }
+
+  dl {
+    gap: var(--space-3);
+  }
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  .result dt {
+    color: inherit;
+  }
+
+  .result dd {
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    dl div {
+      column-gap: var(--space-3);
+      grid-template-columns: 8rem minmax(0, 1fr);
+    }
+  }
+</style>

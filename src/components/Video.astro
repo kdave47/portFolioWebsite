@@ -1,0 +1,49 @@
+---
+interface Props {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  description: string;
+}
+
+const { description, ...media } = Astro.props;
+---
+
+<figure>
+  <video {...media} aria-label={description} preload="none" muted loop playsinline controls></video>
+  <figcaption>{description}</figcaption>
+</figure>
+
+<script>
+  // Plays only while visible, and never on its own for people who ask for less motion.
+  // Without JavaScript the poster and native controls still work.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const video = target as HTMLVideoElement;
+        if (!isIntersecting) {
+          // Remember a pause the visitor chose, so scrolling back does not undo it.
+          video.dataset.stopped = String(video.paused && video.currentTime > 0);
+          video.pause();
+        } else if (video.dataset.stopped !== 'true') {
+          video.play().catch(() => {});
+        }
+      }
+    });
+    document.querySelectorAll('video').forEach((video) => observer.observe(video));
+  }
+</script>
+
+<style>
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: var(--space-1);
+    max-width: var(--measure);
+  }
+</style>
